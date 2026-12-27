@@ -1,1 +1,132 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b13">
+<title>APEX TOP UP STORE BHUTAN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b13;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 18px;text-align:center;background:#111827;border-bottom:1px solid #b58b36}
+.logo{font-size:30px;font-weight:900;color:#e8bd58;letter-spacing:3px}
+header p{color:#bbb;margin:7px 0}
+.hero{padding:45px 20px;text-align:center;background:linear-gradient(135deg,#182238,#080b13)}
+.hero h1{font-size:30px;color:#f3c75e}
+.hero p{color:#ccc}
+h2{text-align:center;color:#e8bd58;margin:30px 0 15px}
+.categories{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:10px}
+.categories button{background:#172033;color:white;border:1px solid #b58b36;border-radius:20px;padding:11px 15px}
+.categories button.active{background:#b58b36;color:#080b13}
+#products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;padding:15px;max-width:1000px;margin:auto}
+.product{background:#141c2c;border:1px solid #303b50;border-radius:12px;padding:15px;text-align:center}
+.product h3{font-size:15px;min-height:35px}
+.price{color:#f3c75e;font-weight:bold;font-size:18px}
+.product button{width:100%;margin-top:12px;background:#c99a39;color:#111;border:0;border-radius:7px;padding:11px;font-weight:bold}
+.notice{text-align:center;color:#aaa;padding:20px}
+footer{text-align:center;background:#111827;padding:25px;color:#aaa;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">APEX</div>
+<strong>TOP UP STORE BHUTAN</strong>
+<p>FAST DELIVERY • SECURE PAYMENT • BEST RATES</p>
+</header>
+<section class="hero">
+<h1>LEVEL UP YOUR GAME</h1>
+<p>Your trusted digital top-up destination in Bhutan.</p>
+</section>
+<h2>CHOOSE YOUR GAME</h2>
+<div class="categories" id="categories"></div>
+<div id="products"></div>
+<p class="notice">TikTok Coins: Packages coming soon.</p>
+<footer>
+<strong>APEX TOP UP STORE BHUTAN</strong>
+<p>Customer Support | Secure Manual Payment</p>
+<p>© 2026 APEX Bhutan. All rights reserved.</p>
+</footer>
+<script>
+const catalog={
+"PUBG MOBILE":[
+["30 UC",50],["60 UC",120],["325 UC",499],["660 UC",965],
+["1,800 UC",2365],["3,850 UC",4595],["8,100 UC",9975],
+["16,200 UC",19100],["24,300 UC",28113],["32,400 UC",37485],
+["40,500 UC",46856],["48,600 UC",56227],["81,000 UC",93712],
+["Weekly Mythic Emblem Value Pack",325],["Weekly Deal Pack 2",325],
+["Weekly Deal Pack 1",108],["A22 Elite Pass (LV1–50)",587]
+],
+"MLBB":[
+["78 + 8 Diamonds",155],["156 + 16 Diamonds",310],
+["234 + 23 Diamonds",445],["625 + 81 Diamonds",1215],
+["1,860 + 335 Diamonds",3675],["3,099 + 589 Diamonds",6130],
+["4,649 + 883 Diamonds",9255],["7,740 + 1,548 Diamonds",15370],
+["Weekly Pass",195],["Twilight Pass",1015],
+["Weekly Elite",100],["Monthly Elite",500]
+],
+"FREE FIRE":[
+["100 Diamonds",138],["310 Diamonds",380],["520 Diamonds",627],
+["1,060 Diamonds",1236],["2,180 Diamonds",2496],
+["5,600 Diamonds",6176],["11,500 Diamonds",12713],
+["Weekly Membership",230],["Weekly Lite",50],
+["Monthly Membership",990]
+],
+"POPPO LIVE":[
+["5,000 Coins",75],["7,000 Coins",105],["21,000 Coins",300],
+["25,500 Coins",450],["43,500 Coins",615],["83,000 Coins",1000],
+["88,000 Coins",1250],["180,000 Coins",2300],
+["252,000 Coins",3575],["270,000 Coins",3825],
+["430,000 Coins",6090],["450,000 Coins",6385],
+["870,000 Coins",12310],["910,000 Coins",12990],
+["1,780,000 Coins",25485],["1,840,000 Coins",26340],
+["2,730,000 Coins",39495],["4,600,000 Coins",66825]
+],
+"ROBLOX":[
+["500 RBX",510],["1,000 RBX",1010],["2,000 RBX",2020],
+["4,500 RBX",5060],["10,000 RBX",10120],
+["22,500 RBX",20690],["45,000 RBX",41990],
+["90,000 RBX",84580]
+],
+"TIKTOK COINS":[]
+};
+let selected="PUBG MOBILE";
+function showCategories(){
+const box=document.getElementById("categories");
+Object.keys(catalog).forEach(name=>{
+const b=document.createElement("button");
+b.textContent=name;
+if(name===selected)b.classList.add("active");
+b.onclick=()=>{selected=name;showCategories();showProducts()};
+box.appendChild(b);
+});
+}
+function showProducts(){
+const box=document.getElementById("products");
+box.innerHTML="";
+const items=catalog[selected];
+if(!items.length){
+box.innerHTML='<p class="notice">Packages coming soon.</p>';
+return;
+}
+items.forEach(([name,price])=>{
+const card=document.createElement("div");
+card.className="product";
+const title=document.createElement("h3");
+title.textContent=name;
+const cost=document.createElement("div");
+cost.className="price";
+cost.textContent="Nu. "+price.toLocaleString("en-IN");
+const btn=document.createElement("button");
+btn.textContent="SELECT PACKAGE";
+btn.onclick=()=>alert("Selected: "+name+" | Nu. "+price+". Online checkout will be added in the next stage.");
+card.append(title,cost,btn);
+box.appendChild(card);
+});
+}
+showCategories();
+showProducts();
+</script>
+</body>
+</html>
+
