@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static HTML site: no framework, dependencies or build command.
+# index.html is served straight from the repository root.
+[build]
+  publish = "."
